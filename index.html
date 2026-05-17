@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Vishwakarma | Sr. HR Executive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #181824;
+  --bg-card: rgba(24, 24, 36, 0.6);
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.15);
+  --text: #f5f5f7;
+  --muted: #6b6b7b;
+  --muted2: #8a8a9a;
+  --accent: #e8b923;
+  --accent2: #d4a017;
+  --accent-glow: rgba(232, 185, 35, 0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a4a; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4rem;
+  height: 72px;
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted2);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.25s;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+}
+
+.nav-cta {
+  background: var(--accent) !important;
+  color: var(--bg) !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 8px;
+}
+
+.nav-cta:hover { background: var(--accent2) !important; color: var(--bg) !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6.5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+.hero-name .line2 {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(232, 185, 35, 0.5);
+}
+
+.hero-desc {
+  color: var(--muted2);
+  font-size: 1rem;
+  line-height: 1.85;
+  max-width: 460px;
+  margin-bottom: 2.75rem;
+}
+
+.hero-desc strong { color: var(--text); font-weight: 600; }
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232, 185, 35, 0.25); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border-hover);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+/* Hero right — stats */
+.hero-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hero-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.hero-stat-card:hover {
+  border-color: rgba(232, 185, 35, 0.25);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 40px var(--accent-glow);
+}
+
+.hero-stat-card:hover::before { opacity: 1; }
+
+.stat-icon {
+  width: 44px; height: 44px;
+  background: rgba(232, 185, 35, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-desc { color: var(--muted2); font-size: 0.8rem; line-height: 1.5; }
+
+/* ── SECTION BASE ── */
+.section {
+  padding: 8rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.section-label::before {
+  content: '';
+  width: 32px; height: 1.5px;
+  background: var(--accent);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ── EXPERIENCE ── */
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+
+.exp-item {
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 3.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  position: relative;
+}
+
+.exp-item:first-child { border-top: 1px solid var(--border); }
+
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.exp-item:hover::before { opacity: 1; }
+
+.exp-item:hover { background: rgba(255,255,255,0.01); margin: 0 -4rem; padding-left: 4rem; padding-right: 4rem; }
+
+.exp-period {
+  font-size: 0.8rem;
+  color: var(--muted2);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.exp-current {
+  display: inline-block;
+  font-size: 0.68rem;
+  background: rgba(232, 185, 35, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(232, 185, 35, 0.2);
+  padding: 0.2rem 0.7rem;
+  border-radius: 100px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.exp-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.exp-company {
+  font-size: 0.88rem;
+  color: var(--muted2);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.exp-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.exp-point {
+  display: flex;
+  gap: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--muted2);
+  line-height: 1.7;
+}
+
+.exp-point::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+  opacity: 0.6;
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.exp-tag {
+  font-size: 0.74rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted2);
+  letter-spacing: 0.02em;
+  transition: all 0.25s;
+  font-weight: 500;
+}
+
+.exp-tag:hover { color: var(--accent); border-color: rgba(232, 185, 35, 0.3); background: rgba(232, 185, 35, 0.05); }
+
+/* ── SKILLS ── */
+#skills-section { background: var(--bg2); }
+
+.skills-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 4rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.skill-card:hover {
+  border-color: rgba(232, 185, 35, 0.2);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 40px var(--accent-glow);
+}
+
+.skill-card:hover::before { opacity: 1; }
+
+.skill-card-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.skill-card-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-pill {
+  font-size: 0.8rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  color: var(--muted2);
+  transition: all 0.25s;
+  font-weight: 500;
+}
+
+.skill-pill:hover {
+  background: rgba(232, 185, 35, 0.08);
+  border-color: rgba(232, 185, 35, 0.3);
+  color: var(--accent);
+}
+
+/* ── EDUCATION ── */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.edu-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.25rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.edu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.edu-card:hover { border-color: rgba(232, 185, 35, 0.2); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 40px var(--accent-glow); }
+.edu-card:hover::before { opacity: 1; }
+
+.edu-year {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.9rem;
+  text-transform: uppercase;
+}
+
+.edu-degree {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.edu-major { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.9rem; font-weight: 500; }
+
+.edu-school { font-size: 0.85rem; color: var(--muted2); margin-bottom: 0.3rem; }
+
+.edu-cgpa {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--muted2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* ── CERTIFICATIONS ── */
+.cert-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.cert-row {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+}
+
+.cert-row:hover {
+  border-color: rgba(232, 185, 35, 0.2);
+  transform: translateX(8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.cert-icon-wrap {
+  width: 42px; height: 42px;
+  background: rgba(232, 185, 35, 0.08);
+  border: 1px solid rgba(232, 185, 35, 0.15);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.cert-name { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+
+/* ── ACHIEVEMENTS ── */
+.ach-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.ach-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.25rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.ach-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ach-card:hover { border-color: rgba(232, 185, 35, 0.2); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 40px var(--accent-glow); }
+.ach-card:hover::before { opacity: 1; }
+
+.ach-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  color: var(--accent);
+  background: rgba(232, 185, 35, 0.08);
+  border: 1px solid rgba(232, 185, 35, 0.15);
+  padding: 0.25rem 0.7rem;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.ach-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.ach-desc { font-size: 0.85rem; color: var(--muted2); line-height: 1.75; }
+
+/* ── CONTACT SECTION ── */
+#contact-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+
+.contact-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 4rem;
+}
+
+.contact-left .big-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.contact-left .big-text span { color: var(--accent); }
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 3rem;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--muted2);
+  text-decoration: none;
+  transition: all 0.25s;
+  padding: 0.5rem 0;
+}
+
+.contact-info-item:hover { color: var(--text); }
+
+.contact-info-icon {
+  width: 40px; height: 40px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: all 0.25s;
+}
+
+.contact-info-item:hover .contact-info-icon { 
+  border-color: rgba(232, 185, 35, 0.3); 
+  background: rgba(232, 185, 35, 0.08);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer-links { display: flex; gap: 2.5rem; }
+.footer-links a { color: var(--muted); text-decoration: none; transition: color 0.25s; font-weight: 500; }
+.footer-links a:hover { color: var(--accent); }
+
+/* ── BACKGROUND ── */
+.bg-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 20% 20%, rgba(232, 185, 35, 0.04), transparent),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(100, 180, 255, 0.03), transparent);
+}
+
+/* ── CANVAS ── */
+#canvas3d {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-name { animation: fadeIn 0.7s 0.1s both; }
+.hero-desc { animation: fadeIn 0.7s 0.25s both; }
+.hero-actions { animation: fadeIn 0.7s 0.35s both; }
+.hero-right { animation: fadeIn 0.7s 0.45s both; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 2rem; }
+  .nav-links { display: none; }
+  #hero, .section, .skills-wrapper, .contact-wrapper { padding-left: 2rem; padding-right: 2rem; }
+  .hero-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-right { grid-template-columns: 1fr 1fr; }
+  .edu-grid, .ach-grid { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  footer { flex-direction: column; gap: 1.25rem; text-align: center; padding: 2rem; }
+}
+
+@media (max-width: 500px) {
+  .hero-right { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg-noise"></div>
+<div class="bg-gradient"></div>
+<canvas id="canvas3d"></canvas>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Vishal <span>V.</span></a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills-section">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact-section" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <h1 class="hero-name">
+        Vishal<br>
+        <span class="line2">Vishwakarma</span>
+      </h1>
+      <p class="hero-desc">
+        Sr. HR Executive with <strong>3.8+ years</strong> of end-to-end recruitment expertise across IT and Steel Manufacturing — connecting great people with great companies.
+      </p>
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary">View experience →</a>
+        <a href="#contact-section" class="btn btn-outline">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <div class="stat-icon">🎯</div>
+        <div>
+          <div class="stat-value">3.8+</div>
+          <div class="stat-desc">Years of HR & Recruitment Experience</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">👥</div>
+        <div>
+          <div class="stat-value">40+</div>
+          <div class="stat-desc">Monthly hires across staff & worker payroll</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">🏆</div>
+        <div>
+          <div class="stat-value">Q4 '24</div>
+          <div class="stat-desc">Employee of the Quarter — Viraj Profiles</div>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon">🏭</div>
+        <div>
+          <div class="stat-value">2</div>
+          <div class="stat-desc">Industries: Steel Manufacturing & IT Sector</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<div id="experience">
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <p class="section-label reveal">Professional Journey</p>
+        <h2 class="section-title reveal">Experience</h2>
+      </div>
+    </div>
+
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">Jun 2023 – Present</div>
+          <div class="exp-current">Current</div>
+        </div>
+        <div>
+          <div class="exp-title">Sr. HR Executive — Talent Acquisition</div>
+          <div class="exp-company">Viraj Profile Pvt Ltd (SRM Division) · Tarapur, MIDC</div>
+          <div class="exp-points">
+            <div class="exp-point">Managed end-to-end recruitment lifecycle from sourcing to onboarding for Rolling Mill, Bright Bar, Profile Process, and Seamless Pipe divisions.</div>
+            <div class="exp-point">Handled Leadership Hiring and Lateral Hiring across critical business functions — consistently closing senior and mid-level positions within SLA.</div>
+            <div class="exp-point">Coordinated campus recruitment drives for ITI, GET, and DET students to meet bulk-hiring targets as per company regulations.</div>
+            <div class="exp-point">Managed full NAPS apprenticeship cycle: sourcing, contract preparation, government coordination, stipend payroll, and portal uploads.</div>
+            <div class="exp-point">Used SAP HANA T-codes and HireCraft ATS for recruitment, employee records, document management, and appointment letter generation.</div>
+            <div class="exp-point">Maintained daily MIS, attendance records, skill matrix, and HR dashboards; organised training programs and confirmed employee performance reviews.</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">End-to-End Recruitment</span>
+            <span class="exp-tag">SAP HANA</span>
+            <span class="exp-tag">HireCraft ATS</span>
+            <span class="exp-tag">NAPS</span>
+            <span class="exp-tag">Naukri · LinkedIn</span>
+            <span class="exp-tag">MIS Reporting</span>
+            <span class="exp-tag">Onboarding</span>
+            <span class="exp-tag">Training & Development</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">Oct 2022 – May 2023</div>
+        </div>
+        <div>
+          <div class="exp-title">Technical Recruiter</div>
+          <div class="exp-company">Algo App Digital Pvt Ltd · Bangalore</div>
+          <div class="exp-points">
+            <div class="exp-point">Handled full life-cycle recruiting for IT and Non-IT candidates across contract, C2H, and direct hire positions, PAN India.</div>
+            <div class="exp-point">Sourced via Naukri, Monster, LinkedIn, and internal referrals; conducted telephonic screening and CTC negotiation.</div>
+            <div class="exp-point">Worked on roles including Java Full Stack, .NET, React, Azure, DevOps, Embedded C/C++, HR Manager, Legal Manager, and more.</div>
+            <div class="exp-point">Maintained comprehensive Excel candidate database and coordinated walk-in and scheduled interviews (telephonic, MS Teams, F2F).</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">Technical Recruiting</span>
+            <span class="exp-tag">Naukri</span>
+            <span class="exp-tag">Monster</span>
+            <span class="exp-tag">LinkedIn</span>
+            <span class="exp-tag">IT Hiring</span>
+            <span class="exp-tag">CTC Negotiation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">2021 (Internship)</div>
+        </div>
+        <div>
+          <div class="exp-title">HR Generalist Intern</div>
+          <div class="exp-company">Viraj Profile Ltd · MIDC, Tarapur</div>
+          <div class="exp-points">
+            <div class="exp-point">Assisted in sourcing, screening, scheduling, and document verification. Conducted file audits (PF, Insurance) and time-study analysis on the shop floor.</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">HR Generalist</span>
+            <span class="exp-tag">File Audit</span>
+            <span class="exp-tag">Time Study</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">2020 (Internship)</div>
+        </div>
+        <div>
+          <div class="exp-title">Recruitment Intern</div>
+          <div class="exp-company">Ambitious Recruitment & Placement Services · Vasai, Mumbai</div>
+          <div class="exp-points">
+            <div class="exp-point">Sourced and screened candidates via job portals and databases; maintained daily data tracker and supported end-to-end recruitment tasks.</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">Sourcing</span>
+            <span class="exp-tag">Screening</span>
+            <span class="exp-tag">Data Tracking</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<div id="skills-section">
+  <div class="skills-wrapper">
+    <p class="section-label reveal">What I work with</p>
+    <h2 class="section-title reveal">Tech Stack &amp; Skills</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Core Recruitment</div>
+        <div class="skill-pills">
+          <span class="skill-pill">End-to-End Recruitment</span>
+          <span class="skill-pill">Headhunting</span>
+          <span class="skill-pill">Lateral Hiring</span>
+          <span class="skill-pill">Leadership Hiring</span>
+          <span class="skill-pill">Campus Drives</span>
+          <span class="skill-pill">C2H / Contract Hiring</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Platforms & Tools</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Naukri</span>
+          <span class="skill-pill">Monster</span>
+          <span class="skill-pill">LinkedIn Recruiter</span>
+          <span class="skill-pill">HireCraft ATS</span>
+          <span class="skill-pill">SAP HANA</span>
+          <span class="skill-pill">SPINE HRMS</span>
+          <span class="skill-pill">NAPS Portal</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">HR Operations</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Onboarding</span>
+          <span class="skill-pill">Offer Letters</span>
+          <span class="skill-pill">Salary Negotiation</span>
+          <span class="skill-pill">Apprenticeship Mgmt</span>
+          <span class="skill-pill">Training & Development</span>
+          <span class="skill-pill">Competency Mapping</span>
+          <span class="skill-pill">Employee Engagement</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Productivity & Analytics</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Advanced Excel</span>
+          <span class="skill-pill">MIS Reporting</span>
+          <span class="skill-pill">MS Office Suite</span>
+          <span class="skill-pill">AI Tools</span>
+          <span class="skill-pill">Skill Matrix</span>
+          <span class="skill-pill">HR Analytics</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- EDUCATION -->
+<div id="education">
+  <div class="section">
+    <p class="section-label reveal">Academic Background</p>
+    <h2 class="section-title reveal">Education</h2>
+
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-year">August 2021</div>
+        <div class="edu-degree">Master of Management Studies</div>
+        <div class="edu-major">Major in Human Resource</div>
+        <div class="edu-school">St John College of Engineering & Management</div>
+        <div class="edu-school" style="font-size:0.8rem; color: var(--muted);">University of Mumbai · Palghar</div>
+        <span class="edu-cgpa">CGPA: 6.87</span>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">July 2019</div>
+        <div class="edu-degree">Bachelor of Management Studies</div>
+        <div class="edu-major">Major in Human Resource</div>
+        <div class="edu-school">St John College of Humanities & Sciences</div>
+        <div class="edu-school" style="font-size:0.8rem; color: var(--muted);">University of Mumbai · Palghar</div>
+        <span class="edu-cgpa">CGPA: 6.28</span>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <p class="section-label reveal" style="margin-top: 5rem;">Credentials</p>
+    <h3 class="section-title reveal" style="font-size: 1.6rem; margin-bottom: 2.5rem;">Certifications</h3>
+    <div class="cert-grid reveal">
+      <div class="cert-row">
+        <div class="cert-icon-wrap">📊</div>
+        <div class="cert-name">Excel Skills for Business: Essentials</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon-wrap">📈</div>
+        <div class="cert-name">Human Resources Analytics</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon-wrap">🏅</div>
+        <div class="cert-name">Naukri Maestro Recruiter Program — NMRP-0425-117918</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ACHIEVEMENTS -->
+<div id="achievements">
+  <div class="section">
+    <p class="section-label reveal">Recognition</p>
+    <h2 class="section-title reveal">Achievements</h2>
+
+    <div class="ach-grid">
+      <div class="ach-card reveal">
+        <div class="ach-tag">🏆 Award</div>
+        <div class="ach-title">Employee of the Quarter — Oct '24 to Dec '24</div>
+        <div class="ach-desc">Recognised at Viraj Profiles Pvt Ltd for achieving 40+ employee monthly hires, covering staff and worker payroll across company and third-party within SLA — demonstrating consistent high performance under pressure.</div>
+      </div>
+      <div class="ach-card reveal">
+        <div class="ach-tag">🎓 Certificate</div>
+        <div class="ach-title">SANTE — The BMS Fest, SJCHS</div>
+        <div class="ach-desc">Ran a virtual company at the college fest, listed it on the virtual exchange, promoted the business to participants, and acted as a jobber to increase share value through competitive bidding strategy.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact-section">
+  <div class="contact-wrapper">
+    <div class="contact-left reveal">
+      <div class="section-label">Let's talk</div>
+      <div class="big-text">Let's work<br><span>together</span></div>
+      <p style="color: var(--muted2); font-size: 0.95rem; line-height: 1.85; max-width: 400px;">
+        Open to exciting HR and Talent Acquisition opportunities. Feel free to reach out directly or drop a message.
+      </p>
+      <div class="contact-info-list">
+        <a href="mailto:vishalvishwakarma208@gmail.com" class="contact-info-item">
+          <div class="contact-info-icon">✉</div>
+          vishalvishwakarma208@gmail.com
+        </a>
+        <a href="tel:+919527550069" class="contact-info-item">
+          <div class="contact-info-icon">📞</div>
+          +91 95275 50069
+        </a>
+        <a href="https://linkedin.com/in/vishal-vishwakarma-037a4796" target="_blank" class="contact-info-item">
+          <div class="contact-info-icon">🔗</div>
+          linkedin.com/in/vishal-vishwakarma-037a4796
+        </a>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          Mumbai, Maharashtra, India
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Vishal Vishwakarma. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="mailto:vishalvishwakarma208@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/vishal-vishwakarma-037a4796" target="_blank">LinkedIn</a>
+    <a href="tel:+919527550069">Phone</a>
+  </div>
+</footer>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ============================================
+// THREE.JS 3D EARTH GLOBE + STARS + ATMOSPHERE
+// ============================================
+const canvas = document.getElementById('canvas3d');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 3.2);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0x404040, 0.4);
+scene.add(ambientLight);
+
+const sunLight = new THREE.DirectionalLight(0xfff5e6, 1.0);
+sunLight.position.set(5, 3, 5);
+scene.add(sunLight);
+
+const backLight = new THREE.DirectionalLight(0x334466, 0.3);
+backLight.position.set(-5, 0, -5);
+scene.add(backLight);
+
+// Earth Group
+const earthGroup = new THREE.Group();
+earthGroup.rotation.z = (-23.4 * Math.PI) / 180;
+scene.add(earthGroup);
+
+// Texture loader
+const loader = new THREE.TextureLoader();
+
+// Earth geometry
+const earthGeometry = new THREE.SphereGeometry(1, 64, 64);
+
+// Earth material with textures
+const earthMaterial = new THREE.MeshPhongMaterial({
+  map: loader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg'),
+  specularMap: loader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_specular_2048.jpg'),
+  bumpMap: loader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_normal_2048.jpg'),
+  bumpScale: 0.05,
+  specular: new THREE.Color(0x333333),
+  shininess: 15
+});
+
+const earthMesh = new THREE.Mesh(earthGeometry, earthMaterial);
+earthGroup.add(earthMesh);
+
+// Night lights (city lights)
+const lightsMaterial = new THREE.MeshBasicMaterial({
+  map: loader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_lights_2048.png'),
+  blending: THREE.AdditiveBlending,
+  transparent: true,
+  opacity: 0.8
+});
+const lightsMesh = new THREE.Mesh(earthGeometry, lightsMaterial);
+earthGroup.add(lightsMesh);
+
+// Clouds
+const cloudGeometry = new THREE.SphereGeometry(1.003, 64, 64);
+const cloudMaterial = new THREE.MeshStandardMaterial({
+  map: loader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_clouds_1024.png'),
+  transparent: true,
+  opacity: 0.5,
+  blending: THREE.AdditiveBlending,
+  alphaMap: loader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_clouds_1024.png')
+});
+const cloudMesh = new THREE.Mesh(cloudGeometry, cloudMaterial);
+earthGroup.add(cloudMesh);
+
+// Atmosphere glow (Fresnel effect via custom shader)
+const atmosphereGeometry = new THREE.SphereGeometry(1.06, 64, 64);
+const atmosphereMaterial = new THREE.ShaderMaterial({
+  uniforms: {
+    c: { value: 0.6 },
+    p: { value: 4.0 },
+    glowColor: { value: new THREE.Color(0x4488ff) },
+    viewVector: { value: camera.position }
+  },
+  vertexShader: `
+    uniform vec3 viewVector;
+    varying float intensity;
+    void main() {
+      vec3 vNormal = normalize(normalMatrix * normal);
+      vec3 vNormel = normalize(normalMatrix * viewVector);
+      intensity = pow(0.6 - dot(vNormal, vNormel), 4.0);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 glowColor;
+    varying float intensity;
+    void main() {
+      vec3 glow = glowColor * intensity;
+      gl_FragColor = vec4(glow, intensity * 0.5);
+    }
+  `,
+  side: THREE.BackSide,
+  blending: THREE.AdditiveBlending,
+  transparent: true
+});
+const atmosphereMesh = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
+scene.add(atmosphereMesh);
+
+// Starfield
+function createStarfield() {
+  const starGeometry = new THREE.BufferGeometry();
+  const starCount = 2500;
+  const positions = new Float32Array(starCount * 3);
+  const colors = new Float32Array(starCount * 3);
+
+  for (let i = 0; i < starCount; i++) {
+    const radius = 30 + Math.random() * 80;
+    const theta = 2 * Math.PI * Math.random();
+    const phi = Math.acos(2 * Math.random() - 1);
+
+    positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+    positions[i * 3 + 2] = radius * Math.cos(phi);
+
+    const color = new THREE.Color().setHSL(0.6, Math.random() * 0.2, 0.5 + Math.random() * 0.5);
+    colors[i * 3] = color.r;
+    colors[i * 3 + 1] = color.g;
+    colors[i * 3 + 2] = color.b;
+  }
+
+  starGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  starGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  const starMaterial = new THREE.PointsMaterial({
+    size: 0.12,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.7,
+    sizeAttenuation: true
+  });
+
+  return new THREE.Points(starGeometry, starMaterial);
+}
+
+const stars = createStarfield();
+scene.add(stars);
+
+// Mumbai pin marker
+function latLonToVector3(lat, lon, radius) {
+  const phi = (90 - lat) * (Math.PI / 180);
+  const theta = (lon + 180) * (Math.PI / 180);
+  const x = -(radius * Math.sin(phi) * Math.cos(theta));
+  const z = (radius * Math.sin(phi) * Math.sin(theta));
+  const y = (radius * Math.cos(phi));
+  return new THREE.Vector3(x, y, z);
+}
+
+// Mumbai coordinates: 19.0760, 72.8777
+const mumbaiPos = latLonToVector3(19.0760, 72.8777, 1.02);
+const pinGroup = new THREE.Group();
+
+// Pin stick
+const pinStick = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.008, 0.008, 0.12, 8),
+  new THREE.MeshBasicMaterial({ color: 0xff4444 })
+);
+pinStick.position.z = 0.06;
+pinGroup.add(pinStick);
+
+// Pin head
+const pinHead = new THREE.Mesh(
+  new THREE.SphereGeometry(0.025, 16, 16),
+  new THREE.MeshBasicMaterial({ color: 0xff4444, emissive: 0xff2222, emissiveIntensity: 0.5 })
+);
+pinHead.position.z = 0.12;
+pinGroup.add(pinHead);
+
+// Pulse ring around pin
+const pulseRingGeometry = new THREE.RingGeometry(0.03, 0.035, 32);
+const pulseRingMaterial = new THREE.MeshBasicMaterial({ 
+  color: 0xff4444, 
+  transparent: true, 
+  opacity: 0.5,
+  side: THREE.DoubleSide
+});
+const pulseRing = new THREE.Mesh(pulseRingGeometry, pulseRingMaterial);
+pulseRing.position.z = 0.12;
+pulseRing.lookAt(new THREE.Vector3(0, 0, 1));
+pinGroup.add(pulseRing);
+
+pinGroup.position.copy(mumbaiPos);
+pinGroup.lookAt(mumbaiPos.clone().multiplyScalar(2));
+earthGroup.add(pinGroup);
+
+// Mouse interaction
+let mx = 0, my = 0;
+let isDragging = false;
+let previousMousePosition = { x: 0, y: 0 };
+
+document.addEventListener('mousemove', e => {
+  mx = (e.clientX / window.innerWidth - 0.5) * 2;
+  my = (e.clientY / window.innerHeight - 0.5) * 2;
+
+  if (isDragging) {
+    const deltaMove = {
+      x: e.clientX - previousMousePosition.x,
+      y: e.clientY - previousMousePosition.y
+    };
+
+    earthGroup.rotation.y += deltaMove.x * 0.005;
+    earthGroup.rotation.x += deltaMove.y * 0.005;
+  }
+
+  previousMousePosition = { x: e.clientX, y: e.clientY };
+});
+
+document.addEventListener('mousedown', () => { isDragging = true; });
+document.addEventListener('mouseup', () => { isDragging = false; });
+
+// Animation loop
+let time = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  time += 0.01;
+
+  // Auto-rotate earth
+  if (!isDragging) {
+    earthMesh.rotation.y += 0.0008;
+    lightsMesh.rotation.y += 0.0008;
+    cloudMesh.rotation.y += 0.001;
+  }
+
+  // Pulse animation for Mumbai pin
+  const pulseScale = 1 + Math.sin(time * 3) * 0.3;
+  pulseRing.scale.setScalar(pulseScale);
+  pulseRingMaterial.opacity = 0.5 - Math.sin(time * 3) * 0.3;
+
+  // Rotate stars slowly
+  stars.rotation.y -= 0.00015;
+
+  // Update atmosphere view vector
+  atmosphereMaterial.uniforms.viewVector.value = camera.position;
+
+  // Camera parallax on mouse move
+  camera.position.x += (mx * 0.2 - camera.position.x) * 0.015;
+  camera.position.y += (-my * 0.15 - camera.position.y) * 0.015;
+  camera.lookAt(scene.position);
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
